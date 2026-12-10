@@ -5,6 +5,7 @@ import allure
 import pytest
 from data import Urls, CourierData, ExpectedMessages
 from faker import Faker
+from create_user import register_new_courier_and_return_login_password
 
 fake = Faker('ru-RU') # создали объект-генератор
 
@@ -31,6 +32,20 @@ class TestsCourierCreate:
         response = requests.post(Urls.COURIER, data=payload)
         assert response.status_code == 400
         assert response.json()['message'] == ExpectedMessages.courier_create_without_login_or_password  
+
+
+class TestsCourierLogin:
+    @allure.title("Тест логина курьера")
+    def test_courier_login_return_200(self):
+        new_user_info = register_new_courier_and_return_login_password()
+        payload = {
+            "login": new_user_info[0],
+            "password": new_user_info[1],
+        }
+        response = requests.post(Urls.COURIER_LOGIN, data=payload)
+        assert response.status_code == 200
+        assert 'id' in response.json()
+
 
 class TestsOrdersCount:
     pass
