@@ -9,15 +9,6 @@ class Urls:
     ORDER_CANCEL = f"{BASE_URL}/orders/cancel"
 
 
-class CourierData:
-    @staticmethod
-    def create_new_courier_and_return_login_password_first_name(login, password, first_name):
-        # собираем тело запроса
-        payload = {"login": login, "password": password, "firstName": first_name}
-
-        return payload
-
-
 class OrderData:
     @staticmethod
     def create_order_payload(color: list[str]):
@@ -47,8 +38,19 @@ class ExpectedMessages:
     courier_create_201_body = {"ok": True}
     courier_double_create_409_message = ("Этот логин уже используется. Попробуйте другой.") # по документации нет фразы "Попробуйте другой."
     courier_create_without_login_or_password_message = ("Недостаточно данных для создания учетной записи")
+    
     courier_login_without_login_or_password_message = "Недостаточно данных для входа"
     courier_login_without_profile_message = "Учетная запись не найдена"
+    
     courier_delete_200_body = {"ok": True}
     courier_delete_with_nonexistent_id_404_message = "Курьера с таким id нет."
     courier_delete_without_id_400_message = "Not Found." # по документации "Недостаточно данных для удаления курьера"
+    
+    order_accept_200_body = {"ok": True}
+    order_accept_without_id_400_message = "Недостаточно данных для поиска"
+    order_accept_without_order_id_400_message = "Not Found." # по документации "Недостаточно данных для поиска"
+    order_accept_with_nonexisting_id_404_message = "Заказа с таким id не существует"
+    order_accept_with_nonexisting_courier_id_404_message = "Курьера с таким id не существует"
+
+    order_track_without_id_400_message = "Недостаточно данных для поиска"
+    order_track_with_nonexisting_id_404_message = "Заказ не найден"

@@ -67,3 +67,22 @@ def delete_courier_without_id():
 def get_order_by_track(track):
     response = requests.get(Urls.ORDERS_TRACK, params={"t": track})
     return response
+
+@allure.step("Принятие заказа без id курьера")
+def accept_order_without_courier_id(order_id):
+    url = Urls.ORDERS_ACCEPT.format(id=order_id)
+    response = requests.put(url)
+    return response
+
+
+@allure.step("Принятие заказа без id заказа")
+def accept_order_without_order_id(courier_id):
+    url = f"{Urls.BASE_URL}/orders/accept"
+    response = requests.put(url, params={"courierId": courier_id})
+    return response
+
+
+@allure.step("Получение заказа без трек-номера")
+def get_order_by_track_without_number():
+    response = requests.get(Urls.ORDERS_TRACK)
+    return response
