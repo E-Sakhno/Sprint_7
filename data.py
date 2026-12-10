@@ -25,4 +25,5 @@ class CourierData:
 
 class ExpectedMessages:
     courier_create_201 = {"ok": True}
-    courier_double_create_409 = {"message": "Этот логин уже используется"}   
+    courier_double_create_409 = "Этот логин уже используется"
+    courier_create_without_login_or_password = "Недостаточно данных для создания учетной записи"
