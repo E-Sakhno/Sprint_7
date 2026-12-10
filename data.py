@@ -12,9 +12,7 @@ class Urls:
 
 class CourierData:
     @staticmethod
-    def random_data_new_courier_and_return_login_password_first_name(login, first_name):
-        password = randint(1000000, 9999999)
-
+    def random_data_new_courier_and_return_login_password_first_name(login, password, first_name):
         # собираем тело запроса
         payload = {"login": login, "password": password, "firstName": first_name}
 
@@ -38,7 +36,7 @@ class OrderData:
             payload["color"] = color
         return payload
 
-    color_combitanion = [
+    color_combinations = [
         [],
         ["BLACK",],
         ["GREY",],
