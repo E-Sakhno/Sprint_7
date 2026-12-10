@@ -1,6 +1,3 @@
-from random import randint
-
-
 class Urls:
     BASE_URL = "https://qa-scooter.education-services.ru/api/v1"
     COURIER = f"{BASE_URL}/courier"

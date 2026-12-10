@@ -1,6 +1,4 @@
 import requests 
-# import random
-# import string
 import allure
 import pytest
 from data import Urls, CourierData, ExpectedMessages, OrderData
