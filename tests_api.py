@@ -46,6 +46,23 @@ class TestsCourierLogin:
         assert response.status_code == 200
         assert 'id' in response.json()
 
+    @allure.title("Тест авторизации курьера без поля логина или пароля")
+    @pytest.mark.parametrize("payload", ["{login: login}", "{password: password}"])
+    def test_courier_login_without_login_or_password_return_400(self, payload):
+        response = requests.post(Urls.COURIER_LOGIN, data=payload)
+        assert response.status_code == 400
+        assert response.json()['message'] == ExpectedMessages.courier_login_without_login_or_password
+
+    @allure.title("Тест авторизации курьера с несуществующими кредами")
+    def test_courier_login_without_profile_return_404(self):
+        payload = {
+            "login": fake.user_name(),
+            "password": fake.password,
+        }
+        response = requests.post(Urls.COURIER_LOGIN, data=payload)
+        assert response.status_code == 404
+        assert response.json()['message'] == ExpectedMessages.courier_login_without_profile
+
 
 class TestsOrdersCount:
     pass
