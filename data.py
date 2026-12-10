@@ -1,8 +1,8 @@
-from random import random
+from random import randint
 
 
 class Urls:
-    BASE_URL = "https://qa-scooter.education-services.ru"
+    BASE_URL = "https://qa-scooter.education-services.ru/api/v1"
     COURIER = f"{BASE_URL}/courier"
     COURIER_LOGIN = f"{BASE_URL}/courier/login"
     COURIER_BY_ID = "/courier/{courier_id}"
@@ -12,7 +12,7 @@ class Urls:
 class CourierData:
     @staticmethod
     def random_data_new_courier_and_return_login_password_first_name(login, first_name):
-        password = random(1000000, 9999999)
+        password = randint(1000000, 9999999)
 
         # собираем тело запроса
         payload = {
@@ -22,3 +22,7 @@ class CourierData:
         }
 
         return payload
+
+class ExpectedMessages:
+    courier_create_201 = {"ok": True}
+    courier_double_create_409 = {"message": "Этот логин уже используется"}   
