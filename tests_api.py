@@ -2,7 +2,7 @@ import allure
 import pytest
 from faker import Faker
 
-from data import Urls, ExpectedMessages, OrderData
+from data import ExpectedMessages, OrderData
 from helpers import (
     create_courier,
     login_courier,

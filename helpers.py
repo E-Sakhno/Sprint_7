@@ -11,9 +11,7 @@ def create_courier(payload):
 
 
 @allure.step("Регистрация курьера и возврат логина и пароля")
-def create_new_courier_and_return_login_password_first_name(
-    login, password, first_name
-):
+def create_new_courier_and_return_login_password_first_name(login, password, first_name):
     payload = {"login": login, "password": password, "firstName": first_name}
     return payload
 
@@ -67,6 +65,7 @@ def delete_courier_without_id():
 def get_order_by_track(track):
     response = requests.get(Urls.ORDERS_TRACK, params={"t": track})
     return response
+
 
 @allure.step("Принятие заказа без id курьера")
 def accept_order_without_courier_id(order_id):
