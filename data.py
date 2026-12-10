@@ -1,0 +1,24 @@
+from random import random
+
+
+class Urls:
+    BASE_URL = "https://qa-scooter.education-services.ru"
+    COURIER = f"{BASE_URL}/courier"
+    COURIER_LOGIN = f"{BASE_URL}/courier/login"
+    COURIER_BY_ID = "/courier/{courier_id}"
+    ORDERS = f"{BASE_URL}/orders"
+    ORDER_CANCEL = f"{BASE_URL}/orders/cancel"
+
+class CourierData:
+    @staticmethod
+    def random_data_new_courier_and_return_login_password_first_name(login, first_name):
+        password = random(1000000, 9999999)
+
+        # собираем тело запроса
+        payload = {
+            "login": login,
+            "password": password,
+            "firstName": first_name
+        }
+
+        return payload
