@@ -4,12 +4,14 @@ class Urls:
     COURIER_LOGIN = f"{BASE_URL}/courier/login"
     COURIER_BY_ID = f"{BASE_URL}/courier/{{courier_id}}"
     ORDERS = f"{BASE_URL}/orders"
+    ORDERS_TRACK = f"{BASE_URL}/orders/track"
+    ORDERS_ACCEPT = f"{BASE_URL}/orders/accept/{{id}}"
     ORDER_CANCEL = f"{BASE_URL}/orders/cancel"
 
 
 class CourierData:
     @staticmethod
-    def random_data_new_courier_and_return_login_password_first_name(login, password, first_name):
+    def create_new_courier_and_return_login_password_first_name(login, password, first_name):
         # собираем тело запроса
         payload = {"login": login, "password": password, "firstName": first_name}
 
