@@ -3,7 +3,7 @@ import requests
 # import string
 import allure
 import pytest
-from data import Urls, CourierData, ExpectedMessages
+from data import Urls, CourierData, ExpectedMessages, OrderData
 from faker import Faker
 from create_user import register_new_courier_and_return_login_password
 
@@ -24,7 +24,7 @@ class TestsCourierCreate:
         response = requests.post(Urls.COURIER, data=payload)
         response_double = requests.post(Urls.COURIER, data=payload)
         assert response_double.status_code == 409
-        assert response_double.json() == ExpectedMessages.courier_double_create_409
+        assert response_double.json()['message'] == ExpectedMessages.courier_double_create_409
 
     @allure.title("Тест создания курьера без поля логина или пароля")
     @pytest.mark.parametrize("payload", ["{login: login}", "{password: password}"])
@@ -64,8 +64,23 @@ class TestsCourierLogin:
         assert response.json()['message'] == ExpectedMessages.courier_login_without_profile
 
 
-class TestsOrdersCount:
-    pass
+class TestsOrders:
+    @allure.title("Тест создания заказа с разными цветами")
+    @pytest.mark.parametrize("color", OrderData.color_combitanion)
+    def test_create_order_return_201(self, color):
+        payload = OrderData.create_order_payload(color)
+        response = requests.post(Urls.ORDERS, json=payload)
+        assert response.status_code == 201
+        assert 'track' in response.json()
+
+    @allure.title("Тест возвращения списка заказов")
+    def test_get_order_list_is_not_empty(self):
+        order_payload = OrderData.create_order_payload('BLACK')
+        requests.post(Urls.ORDERS, json=order_payload)
+        response = requests.get(Urls.ORDERS)
+        assert len(response.json()['orders']) != 0
+
+
 
 class Orders:
     pass
