@@ -33,3 +33,15 @@ def courier(courier_data):
     if response.status_code == 200:
         courier_id = response.json()["id"]
         delete_courier(courier_id)
+
+@pytest.fixture
+def created_couriers(courier_data):
+    couriers = []
+
+    yield couriers
+
+    response = login_courier(courier_data["login"], courier_data["password"])
+
+    if response.status_code == 200:
+        courier_id = response.json()["id"]
+        delete_courier(courier_id) 

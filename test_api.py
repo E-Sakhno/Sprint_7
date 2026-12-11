@@ -23,15 +23,17 @@ fake = Faker('ru-RU')  # создали объект-генератор
 
 class TestsCourierCreate:
     @allure.title("Тест создания курьера")
-    def test_create_courier_return_201_true(self, courier_data):
+    def test_create_courier_return_201_true(self, courier_data, created_couriers):
         response = create_courier(courier_data)
+        created_couriers.append(courier_data)
 
         assert response.status_code == 201
         assert response.json() == ExpectedMessages.courier_create_201_body
 
     @allure.title("Тест создания дубля курьера")
-    def test_create_double_courier_return_409(self, courier_data):
+    def test_create_double_courier_return_409(self, courier_data, created_couriers):
         response = create_courier(courier_data)
+        created_couriers.append(courier_data)
         response_double = create_courier(courier_data)
 
         assert response.status_code == 201
@@ -43,9 +45,13 @@ class TestsCourierCreate:
         {"login": "login"},
         {"password": "password"}
     ])
-    def test_create_courier_without_login_or_password_return_400(self, payload):
+    def test_create_courier_without_login_or_password_return_400(self, payload, created_couriers):
         response = create_courier(payload)
-
+        # сделала и здесь удаление курьера, если он по какой-то причине случайно создался (т.е. отдал 200)
+        # теория вроде не рекомендует if-else в тестах, но я подумала, что здесь это уместно, поправь, пожалуйста, если ошибаюсь
+        if response.status_code == 200:
+            created_couriers.append(payload)
+            
         assert response.status_code == 400
         assert response.json()['message'] == ExpectedMessages.courier_create_without_login_or_password_message
 
