@@ -24,10 +24,8 @@ class TestsCourierCreate:
         assert response.json() == ExpectedMessages.courier_create_201_body
 
     @allure.title("Тест создания дубля курьера")
-    def test_create_double_courier_return_409(self, courier_data, created_couriers):
-        response = create_courier(courier_data)
-        created_couriers.append(courier_data)
-        response_double = create_courier(courier_data)
+    def test_create_double_courier_return_409(self, courier):
+        response_double = create_courier(courier)
 
         assert response_double.status_code == 409
         assert response_double.json()['message'] == ExpectedMessages.courier_double_create_409_message
