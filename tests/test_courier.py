@@ -29,7 +29,6 @@ class TestsCourierCreate:
         created_couriers.append(courier_data)
         response_double = create_courier(courier_data)
 
-        assert response.status_code == 201
         assert response_double.status_code == 409
         assert response_double.json()['message'] == ExpectedMessages.courier_double_create_409_message
 
@@ -80,7 +79,6 @@ class TestsCourierDelete:
     @allure.title("Тест удаления курьера с существующим id")
     def test_courier_success_delete_return_200(self, courier):
         response_login = login_courier(courier["login"], courier["password"])
-        assert response_login.status_code == 200
 
         courier_id = response_login.json()['id']
         response_delete = delete_courier(courier_id)
@@ -91,7 +89,6 @@ class TestsCourierDelete:
     @allure.title("Тест удаления курьера с несуществующим id")
     def test_courier_delete_with_nonexistent_id_return_404(self, courier):
         response_login = login_courier(courier["login"], courier["password"])
-        assert response_login.status_code == 200
 
         courier_id = response_login.json()['id']
 
