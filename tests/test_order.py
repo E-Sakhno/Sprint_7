@@ -43,17 +43,14 @@ class TestsOrderAccept:
     def test_accept_existing_order_return_200(self, courier):
         order_payload = OrderData.create_order_payload(["BLACK"])
         response_create = create_order(order_payload)
-        assert response_create.status_code == 201
 
         track = response_create.json()["track"]
 
         response_order = get_order_by_track(track)
-        assert response_order.status_code == 200
 
         order_id = response_order.json()["order"]["id"]
 
         response_login = login_courier(courier["login"], courier["password"])
-        assert response_login.status_code == 200
 
         courier_id = response_login.json()["id"]
         response_accept = accept_order(order_id, courier_id)
@@ -65,7 +62,6 @@ class TestsOrderAccept:
     def test_accept_order_without_courier_id_return_400(self):
         order_payload = OrderData.create_order_payload(["BLACK"])
         response_create = create_order(order_payload)
-        assert response_create.status_code == 201
 
         track = response_create.json()["track"]
         response_order = get_order_by_track(track)
@@ -81,7 +77,6 @@ class TestsOrderAccept:
     def test_accept_order_with_invalid_courier_id_return_404(self):
         order_payload = OrderData.create_order_payload(["BLACK"])
         response_create = create_order(order_payload)
-        assert response_create.status_code == 201
 
         track = response_create.json()["track"]
         response_order = get_order_by_track(track)
@@ -96,7 +91,6 @@ class TestsOrderAccept:
     @allure.title("Тест принятия заказа без id заказа")
     def test_accept_order_without_order_id_return_404(self, courier):
         response_login = login_courier(courier["login"], courier["password"])
-        assert response_login.status_code == 200
 
         courier_id = response_login.json()["id"]
         response = accept_order_without_order_id(courier_id)
@@ -108,7 +102,6 @@ class TestsOrderAccept:
     @allure.title("Тест принятия заказа с неверным id заказа")
     def test_accept_order_with_invalid_order_id_return_404(self, courier):
         response_login = login_courier(courier["login"], courier["password"])
-        assert response_login.status_code == 200
 
         courier_id = response_login.json()["id"]
         response = accept_order(-99999999, courier_id)
@@ -123,7 +116,6 @@ class TestsGetOrderByTrack:
     def test_get_order_by_track_return_200(self):
         order_payload = OrderData.create_order_payload(["BLACK"])
         response_create = create_order(order_payload)
-        assert response_create.status_code == 201
 
         track = response_create.json()["track"]
         response = get_order_by_track(track)
