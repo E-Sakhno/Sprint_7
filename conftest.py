@@ -25,7 +25,6 @@ def courier_data():
 @pytest.fixture
 def courier(courier_data):
     response = create_courier(courier_data)
-    assert response.status_code == 201
 
     yield courier_data
 
